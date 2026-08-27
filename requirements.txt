@@ -1,0 +1,13 @@
+# Verified floors — these are the versions the code actually needs, not
+# aspirational minimums. Checked by installing each and inspecting signatures.
+#
+# streamlit 1.52: st.plotly_chart(width=...) — absent as late as 1.49, and
+#   use_container_width is removed in current releases, so there is no version
+#   below this that runs the app. st.context.theme also needs >= 1.49.
+# plotly 5.24:    go.Scattermap (MapLibre). Plotly 6+ removed Scattermapbox;
+#   the code shims both, but the map needs one of them to exist.
+streamlit>=1.52
+plotly>=5.24
+pandas>=2.0
+numpy>=1.24
+requests>=2.31
